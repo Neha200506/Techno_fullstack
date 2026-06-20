@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Hospital Companion AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-..." crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">Hospital Companion AI</p>
+                <h1>Admin Analytics Dashboard</h1>
+                <p class="subtitle">Professional healthcare metrics, activity logs, and system insights.</p>
+            </div>
+            <div class="header-actions d-flex flex-column flex-sm-row gap-3 align-items-stretch align-items-sm-center">
+                <button class="btn btn-gradient" id="printDashboardBtn"><i class="fa-solid fa-print me-2"></i>Print Dashboard</button>
+                <button class="btn btn-outline-primary" id="refreshDashboardBtn"><i class="fa-solid fa-sync"></i> Refresh Data</button>
+            </div>
+        </header>
+
+        <section class="analytics-grid">
+            <article class="analytics-card">
+                <div class="card-icon bg-primary-soft"><i class="fa-solid fa-hospital-user"></i></div>
+                <div>
+                    <h2 class="counter" data-target="1284">0</h2>
+                    <p>Total Patient Queries</p>
+                </div>
+            </article>
+            <article class="analytics-card">
+                <div class="card-icon bg-secondary-soft"><i class="fa-solid fa-file-medical"></i></div>
+                <div>
+                    <h2 class="counter" data-target="382">0</h2>
+                    <p>Total Doctor Reports</p>
+                </div>
+            </article>
+            <article class="analytics-card">
+                <div class="card-icon bg-accent-soft"><i class="fa-solid fa-language"></i></div>
+                <div>
+                    <h2 class="counter" data-target="224">0</h2>
+                    <p>Total Translation Requests</p>
+                </div>
+            </article>
+            <article class="analytics-card">
+                <div class="card-icon bg-info-soft"><i class="fa-solid fa-user-check"></i></div>
+                <div>
+                    <h2 class="counter" data-target="76">0</h2>
+                    <p>Active Users</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="dashboard-main">
+            <div class="charts-panel">
+                <div class="chart-card glass-card">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <div>
+                            <h3>Symptom Demand</h3>
+                            <p class="text-muted mb-0">Real-time case distribution by symptom type.</p>
+                        </div>
+                        <span class="badge rounded-pill bg-primary-soft text-primary">Updated 5 minutes ago</span>
+                    </div>
+                    <canvas id="symptomBarChart" height="220"></canvas>
+                </div>
+
+                <div class="chart-card glass-card mt-4">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <div>
+                            <h3>User Engagement</h3>
+                            <p class="text-muted mb-0">Platform usage across care roles.</p>
+                        </div>
+                        <span class="badge rounded-pill bg-accent-soft text-info">Session study</span>
+                    </div>
+                    <canvas id="usagePieChart" height="260"></canvas>
+                </div>
+            </div>
+
+            <div class="activity-card glass-card">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <div>
+                        <h3>Recent Activity</h3>
+                        <p class="text-muted mb-0">Latest actions across doctor, patient, and nurse modules.</p>
+                    </div>
+                    <span class="badge rounded-pill bg-secondary-soft text-secondary">Live feed</span>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Module</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10:30 AM</td>
+                                <td>Doctor</td>
+                                <td>Generated Summary</td>
+                            </tr>
+                            <tr>
+                                <td>10:45 AM</td>
+                                <td>Patient</td>
+                                <td>Asked Query</td>
+                            </tr>
+                            <tr>
+                                <td>11:00 AM</td>
+                                <td>Nurse</td>
+                                <td>Translation Request</td>
+                            </tr>
+                            <tr>
+                                <td>11:20 AM</td>
+                                <td>Doctor</td>
+                                <td>Reviewed Report</td>
+                            </tr>
+                            <tr>
+                                <td>11:35 AM</td>
+                                <td>Admin</td>
+                                <td>Checked System Health</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <form class="dashboard-form mt-4" id="adminNoteForm" novalidate>
+                    <div class="mb-3">
+                        <label for="adminNote" class="form-label">Quick admin note</label>
+                        <textarea class="form-control" id="adminNote" rows="3" placeholder="Add a short update for the operations team"></textarea>
+                        <div class="invalid-feedback">Please enter a note before sending.</div>
+                    </div>
+                    <button type="submit" class="btn btn-gradient">Send Note</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
+        <div id="dashboardToast" class="toast align-items-center text-bg-white border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">Dashboard updated successfully.</div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-..." crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-..." crossorigin="anonymous"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
